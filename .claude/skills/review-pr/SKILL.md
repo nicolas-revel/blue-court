@@ -18,6 +18,7 @@ Read the full diff, then check in this order. Only flag real problems, with file
 ## Raise
 
 - A mistake a lint rule could have prevented: propose the rule (`lint-rule` skill).
+- A lint rule added or changed in `biome.json` or `biome-plugins/` without a canary in `lint-canaries/`.
 
 ## Non-blocking
 
