@@ -17,6 +17,9 @@ A rule checked by a tool beats a sentence in `CLAUDE.md`: it cannot be forgotten
 
 ## Steps
 
-1. Write a temporary file that breaks the convention and check that the rule flags it (`npx biome lint <file>`), then delete it.
-2. Check that `pnpm check` passes on the existing code; fix the code if the rule reveals real violations.
-3. Remove the now-useless sentence from `CLAUDE.md`, and list the rule in `docs/method.md`.
+1. Add a canary in `lint-canaries/`: a small file that breaks the convention, with a `// lint-as:` header (the path it is linted at, so folder overrides apply; it must not exist) and an `// expect:` header (the diagnostic category, e.g. `lint/suspicious/noConsole`, or `plugin` for a GritQL plugin). If the rule must not apply somewhere (tests, another app), add a canary there that expects `none`.
+2. Run `pnpm lint:rules` and check that the new canary is `ok`; temporarily turn the rule off in `biome.json` and check that it fails, then restore it.
+3. Check that `pnpm check` passes on the existing code; fix the code if the rule reveals real violations.
+4. Remove the now-useless sentence from `CLAUDE.md`, and list the rule in `docs/method.md`.
+
+A rule is only enforced while it fires: the canaries keep each rule tested in CI, so a config change that silently turns rules off fails the build instead of passing it.

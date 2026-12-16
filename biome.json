@@ -12,7 +12,8 @@
       "!**/.turbo",
       "!pnpm-lock.yaml",
       "!**/.next",
-      "!**/next-env.d.ts"
+      "!**/next-env.d.ts",
+      "!lint-canaries"
     ]
   },
   "formatter": {

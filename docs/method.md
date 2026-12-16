@@ -24,14 +24,17 @@ Blue Court is built with Claude Code. This repo shows the method as much as the 
 | `.claude/skills/specs-and-journal` | Keep specs and the journal up to date |
 | `.claude/skills/review-pr` | The review checklist, used by the agent and by CI |
 | `biome.json` + `biome-plugins/` | Checked rules: `.js` extensions, no non-null `!`, engine with no dependency, no Node, no console, no randomness or clock |
+| `lint-canaries/` + `scripts/check-lint-rules.mjs` | One file per rule that breaks it on purpose; `pnpm lint:rules` fails if a rule stops firing or fires where it should not |
 | `.claude/settings.json` | Agent permissions and hooks (formatting, install in cloud sessions) |
-| `.github/workflows/ci.yml` | Lint, build, typecheck, tests on every PR |
+| `.github/workflows/ci.yml` | Lint, lint canaries, build, typecheck, tests on every PR |
 | `.github/workflows/claude-review.yml` | Automatic review of every PR by Claude |
 | `.github/pull_request_template.md` | Reminds about reused code, specs, journal and checks |
 
 ## Rules rather than text
 
 Every convention a tool can check is encoded as a lint rule or a test, and removed from `CLAUDE.md`. The agent cannot forget it, CI blocks it, and `CLAUDE.md` stays short: it only carries what no tool can check (intent, vocabulary, process).
+
+A green lint only means something if the rules are on. The rules are tested too: each one has a canary in `lint-canaries/`, a file that breaks it on purpose. CI lints the canaries at the paths they stand for and fails if a rule stays silent, or if a rule fires where it should not (engine tests, clean code). This came from a real failure: a Biome config migration once turned the whole recommended preset off, and the lint kept passing.
 
 ## Why property-based tests
 
